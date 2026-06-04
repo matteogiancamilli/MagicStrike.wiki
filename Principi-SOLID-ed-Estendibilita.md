@@ -7,4 +7,4 @@ Ho cercato di rispettare il più possibile il paradigma a oggetti e i principi S
 * **Interfacce:** Ho usato diverse interfacce come `GestoreSalvataggi` o `EffettoOggetto` per mantenere basso l'accoppiamento.
 
 **E per il futuro?**
-Siccome tutto il pacchetto `model` è totalmente indipendente da JavaFX, se un giorno volessi trasformare questo gioco in un'app per Android o in un gioco Web, potrei "staccare" i controller attuali, mantenere intatta tutta la logica di gioco nel model, e attaccarci sopra una nuova interfaccia grafica.
+Siccome tutto il pacchetto `model` è totalmente indipendente da JavaFX, se un giorno si volesse trasformare questo gioco in un'app per Android o in un gioco Web, si potrebbero "ridefinire" i controller attuali, adattandoli al sistema per il quale dobbiamo sviluppare il gioco, mantenendo intatta tutta la logica di gioco nel model, e svilupparci sopra una nuova interfaccia grafica.
