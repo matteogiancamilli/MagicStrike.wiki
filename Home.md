@@ -9,7 +9,6 @@
 ---
 
 ## Indice della Wiki
-* [[Requisiti e Traccia]](wiki/Requisiti-e-Traccia)
 * [[Funzionalità]](wiki/Funzionalita)
 * [[Architettura e Responsabilità]](wiki/Architettura-e-Responsabilita)
 * [[Principi SOLID ed Estendibilità]](wiki/Principi-SOLID-ed-Estendibilita)
