@@ -1,6 +1,6 @@
 # Funzionalità
 
-## Panoramica
+## Generalità
 
 Magic Strike è un RPG a turni con interfaccia grafica desktop. Il giocatore sceglie una classe, affronta cinque scontri narrativi in sequenza, gestisce un inventario di oggetti e salva i progressi tra un livello e l'altro. La partita termina con una **vittoria** (tutti e cinque i mostri sconfitti) o con un **Game Over** (il personaggio viene sconfitto in battaglia, che ricarica automaticamente l'ultimo salvataggio).
 
