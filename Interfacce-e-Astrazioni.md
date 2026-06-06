@@ -1,4 +1,4 @@
-## Panoramica
+## Generalità
 
 Le interfaccie all'interno del progetto sono state usate per definire in modo consono i componenti, favorire polimorfismo ed estensione del progetto.
 
