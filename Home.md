@@ -32,8 +32,6 @@ cd rpg129380
 ./gradlew build
 ./gradlew run
 
-## Informazioni sul progetto
-
 * Linguaggio: Java 25
 * Build tool: Gradle 9.3.0 
 * GUI: JavaFX 21.0.2
