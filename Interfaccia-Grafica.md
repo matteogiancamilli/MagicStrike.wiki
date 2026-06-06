@@ -1,6 +1,6 @@
 ## Generalità
 
-* L'interfaccia grafica è realizzata con **JavaFX 21.0.2** usando file **FXML**, creati tramite Scene Builder, per la definizione dei layout, separati dalla logica applicativa contenuta nei controller. 
+* L'interfaccia grafica è realizzata con **JavaFX 25.0.3** usando file **FXML**, creati tramite Scene Builder, per la definizione dei layout, separati dalla logica applicativa contenuta nei controller. 
 * La navigazione tra le scene è gestita da `NavigatoreSchermate`. 
 * Ogni schermata ha un proprio file CSS con una palette coerente (`#1a1a2e` sfondo, `#0f3460` blu, `#e94560` rosso).
 
