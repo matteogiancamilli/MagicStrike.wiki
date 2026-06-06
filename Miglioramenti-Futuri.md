@@ -28,4 +28,4 @@
 ---
 
 ## Portabilità
-= Implementazione di una versione WEB e Mobile
+Implementazione di una versione WEB e Mobile
