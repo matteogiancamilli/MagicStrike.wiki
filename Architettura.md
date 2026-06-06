@@ -1,5 +1,3 @@
-Ecco una versione molto più asciutta, diretta e adatta al `README.md` di un progetto universitario:
-
 # Architettura del Progetto
 
 Il progetto utilizza un'architettura a strati per separare nettamente l'interfaccia (JavaFX) dalla logica di gioco. I `controller` gestiscono unicamente gli eventi della UI e delegano ogni calcolo al `model`, che è completamente indipendente dalla grafica.
