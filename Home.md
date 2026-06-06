@@ -18,7 +18,6 @@
 * [[Persistenza dei Dati]](Persistenza-dei-Dati)
 * [[Interfaccia Grafica]](Interfaccia-Grafica)
 * [[Estendibilità]](Estendibilita)
-* [[Problemi e Soluzioni]](Problemi-e-Soluzioni)
 * [[Uso dell'AI]](Uso-dell-AI)
 * [[Miglioramenti Futuri]](Miglioramenti-Futuri)
 * [[Strumenti e Metodologie]](Strumenti-e-Metodologie)
