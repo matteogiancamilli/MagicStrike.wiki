@@ -2,7 +2,7 @@
 
 Durante lo sviluppo del progetto si è puntato a mantenere il più possibile la correttezza del progetto rispetto ai Principi SOLID; di seguito elenco degli esempi dove questi sono stati trattati.
 
-## S — Single Responsibility Principle
+## Single Responsibility Principle
 
 **`CreatoreSalvataggi`** è l'unica classe responsabile di tutta la lettura e scrittura su file. Nessun controller e nessuna classe del modello accede direttamente al filesystem. Se in futuro si vuole cambiare il formato di persistenza (es. da JSON a database), si modifica solo questa classe.
 
@@ -13,7 +13,7 @@ Durante lo sviluppo del progetto si è puntato a mantenere il più possibile la 
 **`NavigatoreSchermate`** è l'unico componente che conosce la struttura delle scene FXML e le regole di navigazione tra di esse. I controller non sanno come vengono creati né come si naviga.
 
 
-## O — Open/Closed Principle
+## Open/Closed Principle
 
 **`TipoClasse`** è aperto all'estensione: aggiungere una nuova classe di personaggio richiede solo una nuova costante nell'enum con il relativo `Supplier<Classe>`. Nessuna modifica a `Personaggio`, `GestoreCombattimento` o ai controller.
 
@@ -21,19 +21,19 @@ Durante lo sviluppo del progetto si è puntato a mantenere il più possibile la 
 
 **`Mostro`** è aperto all'estensione: aggiungere un nuovo nemico richiede solo una nuova costante nell'enum. `GestoreCombattimento` e `Missione` funzionano senza alcuna modifica.
 
-## L — Liskov Substitution Principle
+## Liskov Substitution Principle
 
 `Guerriero`, `Arciere` e `Mago` possono essere usati ovunque sia atteso un `Classe`: in `TipoClasse.crea()`, in `Personaggio`, in `ControllerNuovaPartita`. Nessuna sottoclasse viola il contratto della classe madre.
 
 `CreatoreSalvataggi` può essere usato ovunque sia attesa una `GestoreSalvataggi` o una `PersistenzaSalvataggio`, poiché rispetta entrambi i contratti senza comportamenti inattesi.
 
-## I — Interface Segregation Principle
+## Interface Segregation Principle
 
 L'interfaccia `PersistenzaSalvataggio` definisce solo `salva()`, `carica()` e `esisteSalvataggio()`, ovvero le operazioni strettamente necessarie per chi deve solo leggere e scrivere lo stato.
 
 I metodi `nuovo()` e `resetSalvataggio()`, specifici per la gestione del ciclo di vita di una partita, sono separati in `GestoreSalvataggi` che estende `PersistenzaSalvataggio`. Un componente che ha bisogno solo di salvare e caricare non è costretto a conoscere `nuovo()` e `resetSalvataggio()`.
 
-## D — Dependency Inversion Principle
+## Dependency Inversion Principle
 
 **I controller** dichiarano `GestoreSalvataggi` come tipo delle proprie dipendenze, non `CreatoreSalvataggi`. Dipendono dall'astrazione.
 
