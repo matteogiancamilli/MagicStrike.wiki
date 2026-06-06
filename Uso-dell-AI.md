@@ -2,7 +2,7 @@
 
 Dichiaro di aver utilizzato strumenti di Intelligenza Artificiale durante lo sviluppo di questo progetto, prendiligendo l'uso come obiettivo di "tutor" e supporto.
 
-Nello specifico ho usato l'AI per:
+Nello specifico ho usato l'AI (Gemini di Google e Claude di Anthropic) per:
 * **Troubleshooting iniziale:** Aiuto nella configurazione `build.gradle.kts` e gestione delle dipendenze di JavaFX.
 * **Miglioramento dell'Interfaccia:** Scrivere i CSS di JavaFX (es. il file `battaglia.css`).
 * **Supporto al Refactoring:** Individuare eventuali problemi di Clean Code, punti dove non si rispettavano i principi SOLID (In particolare il principio di singola responsabilità).
