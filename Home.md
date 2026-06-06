@@ -1,6 +1,6 @@
 # Benvenuti nella Wiki di Magic Strike (RPG 129380)!
 
-## Descrizione
+## Introduzione
 **Magic Strike** è un Gioco di Ruolo (RPG) a turni single-player sviluppato interamente in Java. 
 * **Tipologia:** RPG classico a turni. Il giocatore sceglie una classe, gestisce un inventario, lancia abilità (stando attento a mana e cooldown) e affronta nemici sempre più forti.
 * **Ambientazione:** Dopo la leggendaria "Battaglia di Varkhûn", l'eroe si risveglia senza memoria in una foresta oscura. Il viaggio lo porterà ad affrontare scagnozzi, draghi e, infine, il Signore Oscuro.
@@ -8,7 +8,7 @@
 
 ---
 
-## Indice della Wiki
+## Indice Wiki
 * [[Requisiti e Traccia]](Requisiti-e-Traccia)
 * [[Funzionalità]](Funzionalita)
 * [[Architettura]](Architettura)
@@ -24,7 +24,7 @@
 
 ---
 
-## Avvio rapido
+## Avvio
 Il progetto è già configurato con il wrapper di Gradle, quindi bastano questi due comandi (non serve installare Gradle a mano):
 ```bash
 git clone [https://github.com/matteogiancamilli/rpg129380.git](https://github.com/matteogiancamilli/rpg129380.git)
