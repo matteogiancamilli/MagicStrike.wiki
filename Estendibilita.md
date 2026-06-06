@@ -62,4 +62,4 @@ Il sistema di drop pesato in `Drop` include automaticamente il nuovo oggetto con
 ---
 
 ## Portabilità del progetto
-= La separazione netta tra `model` e `controller` rende possibile il riutilizzo del modello di dominio su qualsiasi altra piattaforma
+La separazione netta tra `model` e `controller` rende possibile il riutilizzo del modello di dominio su qualsiasi altra piattaforma
