@@ -35,6 +35,6 @@ cd rpg129380
 
 * Linguaggio: Java 25
 * Build tool: Gradle 9.3.0 
-* GUI: JavaFX 21.0.2
+* GUI: JavaFX 25.0.3
 * IDE consigliato: IntelliJ IDEA
 * Package: `it.unicam.cs.mpgc.rpg129380`
