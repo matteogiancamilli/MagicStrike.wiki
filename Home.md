@@ -31,7 +31,7 @@ git clone [https://github.com/matteogiancamilli/rpg129380.git](https://github.co
 cd rpg129380
 ./gradlew build
 ./gradlew run
-```bash
+```
 
 * Linguaggio: Java 25
 * Build tool: Gradle 9.3.0 
