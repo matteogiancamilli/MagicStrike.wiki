@@ -17,7 +17,7 @@ Il progetto utilizza un'architettura a strati per separare nettamente l'interfac
 
 ## Gestione dello Stato (Dependency Injection)
 
-Per evitare il "code smell" delle variabili globali (Global State), il progetto usa la Dependency Injection.
+Per evitare problemi di Clean Code delle variabili globali , il progetto usa la Dependency Injection.
 Quando avviene un cambio di scena, il `NavigatoreSchermate` carica l'FXML, recupera il nuovo controller e gli "inietta" le dipendenze necessarie (es. l'istanza del `Personaggio` e del salvataggio) sfruttando il metodo `initDati()` dell'interfaccia `Inizializzabile`.
 
 ## Flusso del Gioco
