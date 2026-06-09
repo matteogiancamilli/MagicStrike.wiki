@@ -27,7 +27,7 @@
 ## Avvio
 Il progetto è già configurato con il wrapper di Gradle, quindi bastano questi due comandi (non serve installare Gradle a mano):
 ```bash
-git clone [https://github.com/matteogiancamilli/rpg129380.git](https://github.com/matteogiancamilli/rpg129380.git)
+git clone https://github.com/matteogiancamilli/MagicStrike
 cd rpg129380
 ./gradlew build
 ./gradlew run
