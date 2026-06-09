@@ -23,6 +23,7 @@ Quando avviene un cambio di scena, il `NavigatoreSchermate` carica l'FXML, recup
 ## Flusso del Gioco
 
 1. **Avvio**: `MainFx` lancia il menu principale (Nuova Partita o Continua).
+2. **Creazione Personaggio o Ripresa della Partita**: Il giocatore può creare un nuovo personaggio (e quindi una nuova partita), transizionando alla schermata di Creazione Personaggio (Gestita da ControllerNuovaPartita) oppure continuare quella precedentemente iniziata.
 2. **Narrazione**: Transizione al `ControllerDialogScreen`, che mostra la lore del livello corrente (letta da `RegistroLivelli`) e forza un salvataggio automatico (Autosave).
 3. **Scontro**: Passaggio al `ControllerBattaglia`.
 * **Vittoria**: Il livello aumenta. Si torna alla schermata di dialogo del livello successivo (o compare il popup di fine gioco).
