@@ -5,14 +5,15 @@
 ---
 
 ## Librerie esterne
-* **JavaFX 21.0.2** — framework per l'interfaccia grafica desktop
+* **JavaFX 25.0.3** — framework per l'interfaccia grafica desktop
   * Moduli utilizzati: `javafx.controls`, `javafx.fxml`
   * Layout definiti in file FXML, separati dalla logica dei controller
   * Stile gestito tramite file CSS dedicati per ogni schermata
 
 * **Gson 2.11.0** (Google) — serializzazione e deserializzazione JSON
-  * Configurato con `GsonBuilder` e `TypeAdapter` personalizzato per `TipoClasse`
-  * Usato con `setPrettyPrinting()` per la leggibilità del file di salvataggio
+  * Usato con `setPrettyPrinting()` per la leggibilità del file di salvataggio `savegame.json`
+  * Usato dai registri (`RegistroMostri`, `RegistroLivelli`, `RegistroClassi`, `RegistroOggetti`) per deserializzare i file di dati statici all'avvio
+  * Il `TypeAdapter` personalizzato per `TipoClasse` è stato rimosso a seguito del refactoring OCP: la classe è ora una stringa nel JSON
 
 * **JUnit Jupiter 6.0.0** — framework per i test unitari (configurato, integrabile)
 
@@ -25,6 +26,6 @@
 
 ---
 
-##  IDE
+## IDE
 
 * **IntelliJ IDEA** — ambiente di sviluppo principale, come consigliato dalla specifica del corso
