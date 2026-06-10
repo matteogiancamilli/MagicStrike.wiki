@@ -1,4 +1,4 @@
-# Riporto di Seguito le possibili implementazioni future
+# Possibili miglioramenti futuri
 
 ## Personalizzazione della giocabilità
 
