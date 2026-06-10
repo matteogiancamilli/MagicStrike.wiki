@@ -1,58 +1,112 @@
 ## Generalità
 
-In questa sezione vengono descritti tutti punti principali da poter sfruttare in caso si vogliano estendere le funzionalità del gioco.
+In questa sezione vengono descritti tutti i punti principali da poter sfruttare in caso si vogliano estendere le funzionalità del gioco.
+
+Grazie al refactoring OCP, la maggior parte delle estensioni richiede **solo la modifica dei file JSON** in `src/main/resources/data/`, senza toccare alcun file `.java`.
 
 ---
 
-## Inserire classe di personaggio
+## Inserire una nuova classe di personaggio
 
-1. Creare una nuova classe nel package `model/classi` che estende `Classe`
-2. Nel costruttore, invocare `super(nome, vita, attacco, velocita, abilitaIniziali())` con i parametri desiderati
-3. Definire il metodo statico privato `abilitaIniziali()` con le quattro abilità della classe
-4. Aggiungere una nuova costante in `TipoClasse` con il `Supplier` corrispondente e i valori di vita, mana e descrizione
+1. Aprire `src/main/resources/data/classi.json`
+2. Aggiungere un nuovo oggetto JSON seguendo la struttura esistente:
 
----
-
-## Inserire nuova abilità
-
-Le abilità sono istanze di `Abilita` create direttamente nei costruttori delle classi concrete. Per aggiungere o modificare un'abilità:
-
-1. Aggiungere o modificare un elemento nell'array restituito da `abilitaIniziali()` della classe interessata
-2. Il costruttore di `Abilita` accetta: nome, descrizione, danno (negativo per le cure), aumentaVelocita, costoMana, cooldownMax, ripristinoMana
-
----
-
-## Inserire nuovo mostro
-
-Aggiungere una nuova costante all'enum `Mostro`:
-
-```java
-NUOVOMOSTRO(6, 2.0, 400, 45, "Nuovo Mostro", "Testo introduttivo del mostro.");
+```json
+{
+  "chiave": "PALADINO",
+  "nome": "Paladino",
+  "descrizione": "Descrizione della classe...",
+  "vita": 350,
+  "mana": 90,
+  "velocita": 2,
+  "abilita": [
+    {
+      "nome": "Colpo Sacro",
+      "descrizione": "Infligge danno con la luce divina.",
+      "danno": 40,
+      "costoMana": 12,
+      "cooldownMax": 0,
+      "ripristinoMana": 0,
+      "aumentaVelocita": 0
+    }
+  ]
+}
 ```
 
-I parametri sono: id, moltiplicatoreAttaccoMax, vitaMassima, attaccoBase, nome, introduzione.
-
-Aggiungere la corrispondente costante in `Livello` se si vuole un sesto livello narrativo:
-
-```java
-LIVELLO6(6, "Testo narrativo del livello 6.");
-```
+Nessuna modifica al codice Java è necessaria: `RegistroClassi` la caricherà automaticamente, e `ControllerNuovaPartita` la mostrerà nella `ChoiceBox`.
 
 ---
 
-## Inserire nuovo oggetto
+## Inserire una nuova abilità
 
-Aggiungere una nuova costante all'enum `Oggetto`:
+Le abilità sono definite direttamente nell'array `"abilita"` della classe in `classi.json`. Per aggiungere o modificare un'abilità basta modificare quell'array.
 
-```java
-NUOVOOGGETTO(7, "Descrizione effetto", TipoOggetto.ATTACCO, (p, n) -> p.aggiungiBonusAttacco(20));
-```
-
-Il sistema di drop pesato in `Drop` include automaticamente il nuovo oggetto con peso `PESO_NORMALE`. Per renderlo raro, assegnargli `TipoOggetto.RARO`.
+I campi del costruttore sono: `nome`, `descrizione`, `danno` (negativo per le cure), `costoMana`, `cooldownMax`, `ripristinoMana`, `aumentaVelocita`.
 
 ---
 
-## Inserire nuova schermata
+## Inserire un nuovo mostro
+
+1. Aprire `src/main/resources/data/mostri.json`
+2. Aggiungere un nuovo oggetto JSON:
+
+```json
+{
+  "id": 6,
+  "chiave": "LICATROPO",
+  "nome": "Licatropo",
+  "vitaMassima": 420,
+  "attacco": 48,
+  "moltiplicatoreMassimo": 2.8,
+  "introduzione": "Testo introduttivo del mostro."
+}
+```
+
+Nessuna modifica al codice Java. `RegistroMostri` lo caricherà in automatico.
+
+---
+
+## Inserire un nuovo livello
+
+1. Aprire `src/main/resources/data/livelli.json`
+2. Aggiungere un nuovo oggetto JSON (la `chiaveMostro` deve corrispondere alla chiave di un mostro in `mostri.json`):
+
+```json
+{
+  "id": 6,
+  "chiaveMostro": "LICATROPO",
+  "introduzione": "Testo narrativo del livello 6..."
+}
+```
+
+`RegistroLivelli.dimensione()` si aggiorna automaticamente, e `NavigatoreSchermate` rileva la nuova condizione di vittoria senza modifiche.
+
+---
+
+## Inserire un nuovo oggetto
+
+1. Aprire `src/main/resources/data/oggetti.json`
+2. Aggiungere un nuovo oggetto JSON:
+
+```json
+{
+  "chiave": "ELMOFERRO",
+  "nomeVisuale": "Elmo di Ferro",
+  "descrizione": "Aumenta del 20% la difesa",
+  "tipoOggetto": "DIFESA",
+  "tipoEffetto": "BONUS_DIFESA",
+  "parametro": 20,
+  "raro": false
+}
+```
+
+Se il `tipoEffetto` è già presente in `FabbricaEffetti` (es. `BONUS_DIFESA`), non serve toccare nessun file Java. Se l'effetto è genuinamente nuovo, aggiungere un solo `case` in `FabbricaEffetti.crea()`.
+
+Il sistema di drop pesato in `Drop` include automaticamente il nuovo oggetto con peso `PESO_NORMALE`. Per renderlo raro, impostare `"raro": true`.
+
+---
+
+## Inserire una nuova schermata
 
 1. Creare il file FXML in `src/main/resources/javafx/`
 2. Creare il controller corrispondente nel package `controller/`
@@ -62,4 +116,5 @@ Il sistema di drop pesato in `Drop` include automaticamente il nuovo oggetto con
 ---
 
 ## Portabilità del progetto
-La separazione netta tra `model` e `controller` rende possibile il riutilizzo del modello di dominio su qualsiasi altra piattaforma
+
+La separazione netta tra `model` e `controller` rende possibile il riutilizzo del modello di dominio su qualsiasi altra piattaforma. I dati di gioco risiedono in file JSON indipendenti dal codice, rendendo possibile in futuro alimentarli da una sorgente esterna (API REST, database) modificando solo i registri.
