@@ -23,8 +23,8 @@ Quando avviene un cambio di scena, il `NavigatoreSchermate` carica l'FXML, recup
 ## Flusso del Gioco
 
 1. **Avvio**: `MainFx` lancia il menu principale (Nuova Partita o Continua).
-1_1. **NuovaPartita**: Se non si è mai giocato al gioco, l'unica scelta disponibile sarà "Nuova Partita", che permetterà al giocatore di creare un nuovo personaggio e partire dal livello 1. Se il giocatore ha già giocato al gioco, sarà disponibile usare il tasto "Continua Partita" per riprendere dal salvataggio precedente.
-2. **Narrazione**: Transizione al `ControllerDialogScreen`, che mostra la lore del livello corrente (letta da `RegistroLivelli`) e forza un salvataggio automatico (Autosave).
-3. **Scontro**: Passaggio al `ControllerBattaglia`.
+2. **NuovaPartita**: Se non si è mai giocato al gioco, l'unica scelta disponibile sarà "Nuova Partita", che permetterà al giocatore di creare un nuovo personaggio e partire dal livello 1. Se il giocatore ha già giocato al gioco, sarà disponibile usare il tasto "Continua Partita" per riprendere dal salvataggio precedente.
+3. **Narrazione**: Transizione al `ControllerDialogScreen`, che mostra la lore del livello corrente (letta da `RegistroLivelli`) e forza un salvataggio automatico (Autosave).
+4. **Scontro**: Passaggio al `ControllerBattaglia`.
 * **Vittoria**: Il livello aumenta. Si torna alla schermata di dialogo del livello successivo (o compare il popup di fine gioco).
 * **Sconfitta / Fine Mana**: Partita persa, si ricarica automaticamente l'ultimo salvataggio utile per riprovare.
