@@ -1,12 +1,12 @@
 ## Generalità
 
-Le interfaccie all'interno del progetto sono state usate per definire in modo consono i componenti, favorire polimorfismo ed estensione del progetto.
+Le interfacce all'interno del progetto sono state usate per definire in modo consono i componenti, favorire polimorfismo ed estensione del progetto.
 
 ## Interfaccia `EffettoOggetto`
 
-Interfaccia funzionale che modella l'effetto di un oggetto. Ogni costante dell'enum `Oggetto` fornisce la propria implementazione come lambda, eliminando la necessità di creare una classe concreta per ogni oggetto.
+Interfaccia funzionale che modella l'effetto di un oggetto. Dopo il refactoring OCP, le implementazioni concrete non si trovano più come lambda nelle costanti di un enum, ma vengono create da `FabbricaEffetti` in base alla chiave `tipoEffetto` letta dal JSON.
 
-**Perché funzionale:** Gli effetti degli oggetti sono comportamenti senza stato, ideali per essere espressi come lambda. Questo semplifica drasticamente l'aggiunta di nuovi oggetti all'enum.
+**Perché funzionale:** gli effetti degli oggetti sono comportamenti senza stato, ideali per essere espressi come lambda. `FabbricaEffetti` centralizza tutte le implementazioni in un unico posto, rendendo immediato trovare e modificare qualsiasi effetto.
 
 ## Interfaccia `PersistenzaSalvataggio`
 
@@ -28,20 +28,18 @@ Classe radice della gerarchia del personaggio. Contiene solo il nome, separando 
 
 **Perché astratta e non interfaccia:** `Persona` ha stato condiviso (il campo `nome`) e logica comune (getter/setter), quindi la classe astratta è la scelta corretta. L'interfaccia sarebbe appropriata solo se non ci fosse stato.
 
-## Classe astratta `Classe`
+## Classi POJO di dati (`ClasseDati`, `MostroDati`, `LivelloDati`, `OggettoDati`, `AbilitaDati`)
 
-Definisce la struttura comune a tutte le classi di gioco. Le sottoclassi (`Guerriero`, `Arciere`, `Mago`) si limitano a fornire i parametri concreti tramite `super(...)` e a definire le proprie abilità iniziali.
+Queste classi sostituiscono gli enum `TipoClasse`, `Mostro`, `Livello` e `Oggetto`. Sono POJO puri (Plain Old Java Objects): nessuna logica di business propria, solo campi e getter. Gson li deserializza direttamente dai file JSON. Questa separazione tra dati e comportamento rende il sistema aperto all'estensione: aggiungere un'entità è una modifica al JSON, non al codice.
 
-**Perché astratta:** `Classe` non deve essere istanziata direttamente; la differenziazione è espressa interamente dalle sottoclassi. Il polimorfismo è sfruttato da `TipoClasse`, che usa un `Supplier<Classe>` per creare l'istanza corretta.
+**`ClasseDati`** espone `abilitaIniziali()` come unica logica di convenienza: crea le istanze di `Abilita` convertendo i `AbilitaDati` tramite `toAbilita()`.
 
-## Enum `TipoClasse` come Factory
+**`OggettoDati`** delega la risoluzione dell'effetto a `FabbricaEffetti` con inizializzazione lazy sul campo `transient effetto`: l'effetto viene costruito solo alla prima chiamata di `applicaEffetto()` e non viene mai serializzato da Gson.
 
-`TipoClasse` implementa il **Factory Pattern** tramite un `Supplier<Classe>` per ogni costante. Questo evita qualsiasi costrutto `switch` o `if/else` nella creazione delle classi di gioco, rispettando l'OCP: aggiungere una nuova classe richiede solo una nuova costante nell'enum.
+## Classe `FabbricaEffetti`
 
-## Enum `Oggetto` con comportamento
+Factory statica con un unico metodo `crea(String tipoEffetto, int parametro)`. Implementa il **Factory Method Pattern** per la creazione delle lambda `EffettoOggetto`. È l'unico punto del progetto da modificare quando si introduce un tipo di effetto genuinamente nuovo, soddisfacendo SRP (una sola ragione di modifica) e minimizzando la violazione OCP.
 
-Gli oggetti non sono semplici dati ma entità con comportamento, espresso tramite la lambda `EffettoOggetto`. Questo elimina la necessità di una gerarchia di classi per gli oggetti, mantenendo tutta la logica in un unico posto e semplificando l'aggiunta di nuovi oggetti.
+## Registri singleton (`RegistroMostri`, `RegistroLivelli`, `RegistroClassi`, `RegistroOggetti`)
 
-## Enum `Mostro` come catalogo comportamentale
-
-Analogamente a `Oggetto`, `Mostro` incapsula non solo i dati del nemico ma anche la logica dell'attacco randomizzato tramite `getAttaccoEffettivo()`, che applica internamente un moltiplicatore variabile. Il catalogo dei nemici è interamente contenuto nell'enum senza file di configurazione esterni.
+Implementano il **Singleton Pattern** tramite il pattern _holder_ (classe statica interna), che garantisce inizializzazione lazy e thread-safety senza `synchronized`. Espongono un'interfaccia stabile basata su chiavi stringa (`daChiave`) o indici (`daIndice`), isolando il resto del codice dal dettaglio che i dati provengano da JSON.
