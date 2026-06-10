@@ -12,20 +12,23 @@ Durante lo sviluppo del progetto si è puntato a mantenere il più possibile la 
 
 **`NavigatoreSchermate`** è l'unico componente che conosce la struttura delle scene FXML e le regole di navigazione tra di esse. I controller non sanno come vengono creati né come si naviga.
 
+**`FabbricaEffetti`** ha un'unica responsabilità: tradurre la chiave stringa `tipoEffetto` (letta dal JSON) nella lambda `EffettoOggetto` corrispondente. Nessun'altra classe conosce questa mappatura.
+
+**I registri (`RegistroMostri`, `RegistroLivelli`, `RegistroClassi`, `RegistroOggetti`)** hanno ognuno un'unica responsabilità: caricare e rendere accessibili i dati di un solo file JSON. Non contengono logica di gioco.
 
 ## Open/Closed Principle
 
-**`TipoClasse`** è aperto all'estensione: aggiungere una nuova classe di personaggio richiede solo una nuova costante nell'enum con il relativo `Supplier<Classe>`. Nessuna modifica a `Personaggio`, `GestoreCombattimento` o ai controller.
+**`ClasseDati` e `RegistroClassi`** sono aperti all'estensione: aggiungere una nuova classe di personaggio richiede solo una nuova voce in `classi.json`. Nessuna modifica a `Personaggio`, `GestoreCombattimento`, ai controller o a qualsiasi classe Java esistente.
 
-**`Oggetto`** è aperto all'estensione: aggiungere un nuovo oggetto richiede solo una nuova costante nell'enum con la propria lambda `EffettoOggetto`. Nessuna modifica a `Inventario`, `Personaggio` o `ControllerBattaglia`.
+**`OggettoDati`, `FabbricaEffetti` e `RegistroOggetti`** sono aperti all'estensione: aggiungere un nuovo oggetto con un effetto già esistente richiede solo una nuova voce in `oggetti.json`. Solo se l'effetto è genuinamente nuovo occorre aggiungere un `case` in `FabbricaEffetti` — che rimane comunque l'unico punto di modifica.
 
-**`Mostro`** è aperto all'estensione: aggiungere un nuovo nemico richiede solo una nuova costante nell'enum. `GestoreCombattimento` e `Missione` funzionano senza alcuna modifica.
+**`MostroDati`, `LivelloDati` e i rispettivi registri** sono aperti all'estensione: aggiungere un nuovo nemico o un nuovo livello richiede solo nuove voci in `mostri.json` e `livelli.json`. `GestoreCombattimento`, `Missione` e `NavigatoreSchermate` funzionano senza alcuna modifica.
 
 ## Liskov Substitution Principle
 
-`Guerriero`, `Arciere` e `Mago` possono essere usati ovunque sia atteso un `Classe`: in `TipoClasse.crea()`, in `Personaggio`, in `ControllerNuovaPartita`. Nessuna sottoclasse viola il contratto della classe madre.
-
 `CreatoreSalvataggi` può essere usato ovunque sia attesa una `GestoreSalvataggi` o una `PersistenzaSalvataggio`, poiché rispetta entrambi i contratti senza comportamenti inattesi.
+
+Tutti i registri restituiscono `List` non modificabili: il chiamante può iterare i dati senza rischiare di alterare lo stato condiviso del registro.
 
 ## Interface Segregation Principle
 
@@ -40,3 +43,5 @@ I metodi `nuovo()` e `resetSalvataggio()`, specifici per la gestione del ciclo d
 **`NavigatoreSchermate`** usa il contratto `Inizializzabile` per iniettare le dipendenze nei controller, senza conoscere il tipo concreto del controller che ha di fronte.
 
 **`GestoreCombattimento`** riceve `Personaggio` e `Nemico` dall'esterno (constructor injection); non istanzia nulla internamente, eliminando l'accoppiamento stretto con i dettagli di creazione.
+
+**`Missione`** non crea direttamente i dati del mostro: li richiede a `RegistroLivelli` e `RegistroMostri`, dipendendo dai registri come astrazioni stabili invece che dall'enum concreto.
