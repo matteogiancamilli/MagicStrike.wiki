@@ -15,7 +15,7 @@ Grazie al refactoring OCP, la maggior parte delle estensioni richiede **solo la 
 {
   "chiave": "PALADINO",
   "nome": "Paladino",
-  "descrizione": "Descrizione della classe...",
+  "descrizione": "Descrizione",
   "vita": 350,
   "mana": 90,
   "velocita": 2,
@@ -53,12 +53,12 @@ I campi del costruttore sono: `nome`, `descrizione`, `danno` (negativo per le cu
 ```json
 {
   "id": 6,
-  "chiave": "LICATROPO",
-  "nome": "Licatropo",
+  "chiave": "LICANTROPO",
+  "nome": "Licantropo",
   "vitaMassima": 420,
   "attacco": 48,
   "moltiplicatoreMassimo": 2.8,
-  "introduzione": "Testo introduttivo del mostro."
+  "introduzione": "Testo introduttivo."
 }
 ```
 
@@ -74,8 +74,8 @@ Nessuna modifica al codice Java. `RegistroMostri` lo caricherà in automatico.
 ```json
 {
   "id": 6,
-  "chiaveMostro": "LICATROPO",
-  "introduzione": "Testo narrativo del livello 6..."
+  "chiaveMostro": "LICANTROPO",
+  "introduzione": "Testo narrativo."
 }
 ```
 
@@ -90,7 +90,7 @@ Nessuna modifica al codice Java. `RegistroMostri` lo caricherà in automatico.
 
 ```json
 {
-  "chiave": "ELMOFERRO",
+  "chiave": "ELMODIFERRO",
   "nomeVisuale": "Elmo di Ferro",
   "descrizione": "Aumenta del 20% la difesa",
   "tipoOggetto": "DIFESA",
