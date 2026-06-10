@@ -2,11 +2,11 @@
 
 ## Personalizzazione della giocabilità
 
-* **Nuove classi di personaggio** — aggiungibili con una nuova costante in `TipoClasse` e una nuova sottoclasse di `Classe`, senza modifiche al codice esistente
-* **Nuovi mostri e livelli** — aggiungibili con nuove costanti in `Mostro` e `Livello`
-* **Nuovi oggetti** — aggiungibili con nuove costanti in `Oggetto` e la relativa lambda `EffettoOggetto`
+* **Nuove classi di personaggio** — aggiungibili con una nuova voce in `classi.json`, senza modifiche al codice esistente
+* **Nuovi mostri e livelli** — aggiungibili con nuove voci in `mostri.json` e `livelli.json`
+* **Nuovi oggetti** — aggiungibili con nuove voci in `oggetti.json`; per effetti già esistenti in `FabbricaEffetti`, zero modifiche Java
 * **Sistema di esperienza** — punti esperienza e soglie di livello con sblocco di nuove abilità
-* **Combattimento interattivo** — il mostro potrebbe avere abilità proprie, stati alterati (stordimento, veleno) o schemi di attacco variabili
+* **Combattimento interattivo** — il mostro potrebbe avere abilità proprie (definibili in `mostri.json`), stati alterati (stordimento, veleno) o schemi di attacco variabili
 
 ---
 
@@ -23,9 +23,9 @@
 
 * **Slot di salvataggio multipli** — supporto a più partite salvate contemporaneamente
 * **Salvataggio dello stato delle abilità** — preservare i cooldown correnti al salvataggio
-* **Migrazione a database** — sostituzione del file JSON con SQLite o simili, modificando solo `CreatoreSalvataggi` e `FileManager` grazie all'architettura a strati
+* **Migrazione a database** — sostituzione del file JSON con SQLite o simili, modificando solo `CreatoreSalvataggi` e `FileManager` grazie all'architettura a strati; i file JSON di gioco (`mostri.json`, `classi.json`, ecc.) potrebbero essere sostituiti da tabelle o da chiamate a una API REST, modificando solo i registri
 
 ---
 
 ## Portabilità
-Implementazione di una versione WEB e Mobile
+Implementazione di una versione WEB e Mobile. L'assenza di dipendenze da enum hardcodati nel modello e la lettura dei dati da file JSON rendono più semplice alimentare i registri da sorgenti esterne (es. API REST) in una versione web o mobile.
