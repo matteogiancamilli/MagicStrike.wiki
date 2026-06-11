@@ -4,7 +4,7 @@
 
 * **Nuove classi di personaggio** — aggiungibili con una nuova voce in `classi.json`, senza modifiche al codice esistente
 * **Nuovi mostri e livelli** — aggiungibili con nuove voci in `mostri.json` e `livelli.json`
-* **Nuovi oggetti** — aggiungibili con nuove voci in `oggetti.json`; per effetti già esistenti in `FabbricaEffetti`, zero modifiche Java
+* **Nuovi oggetti** — aggiungibili sviluppando specifiche sottoclassi di `OggettoDati` e referenziandole dinamicamente nelle nuove voci in `oggetti.json` tramite Reflection.
 * **Sistema di esperienza** — punti esperienza e soglie di livello con sblocco di nuove abilità
 * **Combattimento interattivo** — il mostro potrebbe avere abilità proprie (definibili in `mostri.json`), stati alterati (stordimento, veleno) o schemi di attacco variabili
 
