@@ -13,7 +13,7 @@
 * **Gson 2.11.0** (Google) — serializzazione e deserializzazione JSON
   * Usato con `setPrettyPrinting()` per la leggibilità del file di salvataggio `savegame.json`
   * Usato dai registri (`RegistroMostri`, `RegistroLivelli`, `RegistroClassi`, `RegistroOggetti`) per deserializzare i file di dati statici all'avvio
-  * Il `TypeAdapter` personalizzato per `TipoClasse` è stato rimosso a seguito del refactoring OCP: la classe è ora una stringa nel JSON
+  * Utilizzato con un `JsonDeserializer` personalizzato (`OggettoAdapter`) che fa uso della Reflection di Java (`Class.forName()`) per caricare dinamicamente le sottoclassi polimorfiche di `OggettoDati` lette dai file JSON, garantendo la completa adesione all'Open/Closed Principle.
 
 * **JUnit Jupiter 6.0.0** — framework per i test unitari (configurato, integrabile)
 
