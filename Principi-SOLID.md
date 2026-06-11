@@ -12,7 +12,7 @@ Durante lo sviluppo del progetto si è puntato a mantenere il più possibile la 
 
 **`NavigatoreSchermate`** è l'unico componente che conosce la struttura delle scene FXML e le regole di navigazione tra di esse. I controller non sanno come vengono creati né come si naviga.
 
-**`FabbricaEffetti`** ha un'unica responsabilità: tradurre la chiave stringa `tipoEffetto` (letta dal JSON) nella lambda `EffettoOggetto` corrispondente. Nessun'altra classe conosce questa mappatura.
+**Sottoclassi di `OggettoDati` (es. `PozioneSalvaVita`, `SpadaDellaRoccia`)**: Ogni sottoclasse ha l'unica responsabilità di definire e applicare il proprio specifico comportamento di gioco al momento dell'uso, senza conoscere il funzionamento degli altri oggetti.
 
 **I registri (`RegistroMostri`, `RegistroLivelli`, `RegistroClassi`, `RegistroOggetti`)** hanno ognuno un'unica responsabilità: caricare e rendere accessibili i dati di un solo file JSON. Non contengono logica di gioco.
 
@@ -20,7 +20,7 @@ Durante lo sviluppo del progetto si è puntato a mantenere il più possibile la 
 
 **`ClasseDati` e `RegistroClassi`** sono aperti all'estensione: aggiungere una nuova classe di personaggio richiede solo una nuova voce in `classi.json`. Nessuna modifica a `Personaggio`, `GestoreCombattimento`, ai controller o a qualsiasi classe Java esistente.
 
-**`OggettoDati`, `FabbricaEffetti` e `RegistroOggetti`** sono aperti all'estensione: aggiungere un nuovo oggetto con un effetto già esistente richiede solo una nuova voce in `oggetti.json`. Solo se l'effetto è genuinamente nuovo occorre aggiungere un `case` in `FabbricaEffetti` — che rimane comunque l'unico punto di modifica.
+**Gerarchia `OggettoDati` e `OggettoAdapter`**: Il sistema degli oggetti è perfettamente aperto all'estensione e chiuso alla modifica. Per introdurre un nuovo oggetto con meccaniche uniche, è sufficiente creare una nuova classe che estende `OggettoDati` e dichiarare il suo percorso nel file `oggetti.json`. Grazie all'Adapter personalizzato configurato con Gson e all'uso della Reflection di Java, il nuovo comportamento verrà automaticamente istanziato e integrato nel gioco al momento del caricamento, senza dover minimamente modificare alcun blocco condizionale o codice Java preesistente.
 
 **`MostroDati`, `LivelloDati` e i rispettivi registri** sono aperti all'estensione: aggiungere un nuovo nemico o un nuovo livello richiede solo nuove voci in `mostri.json` e `livelli.json`. `GestoreCombattimento`, `Missione` e `NavigatoreSchermate` funzionano senza alcuna modifica.
 
