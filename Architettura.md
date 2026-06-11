@@ -8,7 +8,7 @@ Il progetto utilizza un'architettura a strati per separare nettamente l'interfac
 * **`controller/`**: Gestori delle schermate FXML (`Start`, `NuovaPartita`, `DialogScreen`, `Battaglia`).
 * **`model/`**: Logica di business pura.
 * **`NavigatoreSchermate`**: Orchestratore che gestisce i cambi di scena.
-* **`classi/` e `personaggio/`**: Definizione delle classi giocabili tramite `ClasseDati` (caricata da JSON), abilità, inventario e logica dell'entità giocante.
+* **`classi/` e `personaggio/`**: Definizione delle classi giocabili tramite `ClasseDati` (caricata da JSON), abilità, inventario e logica dell'entità giocante (inclusi gli oggetti polimorfici e il relativo Adapter per la deserializzazione JSON).
 * **`nemici/` e `gioco/`**: Catalogo dei mostri tramite `MostroDati` (caricato da JSON), sistema di progressione tramite `LivelloDati` e `GestoreCombattimento`, il vero e proprio motore che calcola l'esito dei turni.
 * **`registry/`**: Package introdotto nel refactoring OCP. Contiene i quattro registri singleton che caricano i dati di gioco dai file JSON a runtime: `RegistroMostri`, `RegistroLivelli`, `RegistroClassi` e `RegistroOggetti`. Ogni registro usa il pattern _holder_ per garantire inizializzazione lazy e thread-safety senza `synchronized`. I dati vengono letti una sola volta all'avvio e rimangono immutabili.
 * **`salvataggi/`**: Logica di I/O per serializzare/deserializzare lo stato su `savegame.json` (usando Gson).
