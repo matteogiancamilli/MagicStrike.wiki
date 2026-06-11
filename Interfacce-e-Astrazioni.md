@@ -1,12 +1,6 @@
 ## Generalità
 
-Le interfacce all'interno del progetto sono state usate per definire in modo consono i componenti, favorire polimorfismo ed estensione del progetto.
-
-## Interfaccia `EffettoOggetto`
-
-Interfaccia funzionale che modella l'effetto di un oggetto. Dopo il refactoring OCP, le implementazioni concrete non si trovano più come lambda nelle costanti di un enum, ma vengono create da `FabbricaEffetti` in base alla chiave `tipoEffetto` letta dal JSON.
-
-**Perché funzionale:** gli effetti degli oggetti sono comportamenti senza stato, ideali per essere espressi come lambda. `FabbricaEffetti` centralizza tutte le implementazioni in un unico posto, rendendo immediato trovare e modificare qualsiasi effetto.
+Le interfacce e le astrazioni all'interno del progetto sono state usate per definire in modo consono i componenti, favorire polimorfismo ed estensione del progetto, garantendo la flessibilità per aggiornamenti futuri.
 
 ## Interfaccia `PersistenzaSalvataggio`
 
@@ -28,17 +22,15 @@ Classe radice della gerarchia del personaggio. Contiene solo il nome, separando 
 
 **Perché astratta e non interfaccia:** `Persona` ha stato condiviso (il campo `nome`) e logica comune (getter/setter), quindi la classe astratta è la scelta corretta. L'interfaccia sarebbe appropriata solo se non ci fosse stato.
 
-## Classi POJO di dati (`ClasseDati`, `MostroDati`, `LivelloDati`, `OggettoDati`, `AbilitaDati`)
+## Classe Astratta `OggettoDati` e Polimorfismo
 
-Queste classi sostituiscono gli enum `TipoClasse`, `Mostro`, `Livello` e `Oggetto`. Sono POJO puri (Plain Old Java Objects): nessuna logica di business propria, solo campi e getter. Gson li deserializza direttamente dai file JSON. Questa separazione tra dati e comportamento rende il sistema aperto all'estensione: aggiungere un'entità è una modifica al JSON, non al codice.
+A differenza di classi puramente dati come `ClasseDati` o `MostroDati` (che delegano l'azione di combattimento centralizzata al `GestoreCombattimento`), gli oggetti di gioco incapsulano comportamenti profondamente diversi l'uno dall'altro (cure, potenziamenti, auto-danni). Per questo motivo, `OggettoDati` funge da classe base astratta che impone il contratto polimorfico `applicaEffetto()`. Le sottoclassi concrete (es. `PozioneSalvaVita`, `SpadaDellaRoccia`) contengono la logica di business univoca. Gson, tramite un Adapter personalizzato e l'uso della Reflection di Java (`Class.forName()`), si occupa di istanziare a runtime la classe corretta leggendone il path configurato nel JSON.
+
+## Classi POJO di dati (`ClasseDati`, `MostroDati`, `LivelloDati`, `AbilitaDati`)
+
+Queste classi definiscono la struttura dei dati statici caricati in modo data-driven. Sono POJO puri (Plain Old Java Objects): nessuna logica di business propria, solo campi e getter. Gson li deserializza direttamente dai file JSON. Questa separazione tra dati e comportamento rende il sistema aperto all'estensione: aggiungere un'entità statica è una modifica al JSON, non al codice.
 
 **`ClasseDati`** espone `abilitaIniziali()` come unica logica di convenienza: crea le istanze di `Abilita` convertendo i `AbilitaDati` tramite `toAbilita()`.
-
-**`OggettoDati`** delega la risoluzione dell'effetto a `FabbricaEffetti` con inizializzazione lazy sul campo `transient effetto`: l'effetto viene costruito solo alla prima chiamata di `applicaEffetto()` e non viene mai serializzato da Gson.
-
-## Classe `FabbricaEffetti`
-
-Factory statica con un unico metodo `crea(String tipoEffetto, int parametro)`. Implementa il **Factory Method Pattern** per la creazione delle lambda `EffettoOggetto`. È l'unico punto del progetto da modificare quando si introduce un tipo di effetto genuinamente nuovo, soddisfacendo SRP (una sola ragione di modifica) e minimizzando la violazione OCP.
 
 ## Registri singleton (`RegistroMostri`, `RegistroLivelli`, `RegistroClassi`, `RegistroOggetti`)
 
