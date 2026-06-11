@@ -37,15 +37,9 @@ oggetti.json | Dati polimorfici ed effetti degli oggetti (deserializzati via Ref
 </blockquote>
 <hr>
 <h2>Serializzazione della classe del personaggio</h2>
-<h3>Prima del refactoring</h3>
-<p>In <code>CreatoreSalvataggi</code> era registrato un <code>TypeAdapter&lt;TipoClasse&gt;</code> che serializzava l'enum come stringa (<code>"Guerriero"</code>) e lo deserializzava tramite <code>TipoClasse.daNome(String)</code>.</p>
-<h3>Dopo il refactoring</h3>
 <p><code>TipoClasse</code> non esiste più come enum. <code>Salvataggio</code> ora contiene il campo <code>classeChiave</code> (String). Al salvataggio viene scritta la chiave della classe (es. <code>"GUERRIERO"</code>); al caricamento viene chiamato <code>RegistroClassi.get().daChiave(data.getClasseChiave())</code>. Nessun adapter necessario: Gson gestisce le stringhe nativamente.</p>
 <hr>
 <h2>Serializzazione dell'inventario</h2>
-<h3>Prima del refactoring</h3>
-<p><code>Inventario</code> conteneva una <code>List&lt;Oggetto&gt;</code> dove <code>Oggetto</code> era un enum. Gson serializzava direttamente il nome della costante.</p>
-<h3>Dopo il refactoring</h3>
 <p><code>Inventario</code> contiene una <code>List&lt;String&gt;</code> di chiavi (es. <code>["POZIONESALVAVITA", "SCUDODELPALADINO"]</code>). Gson serializza e deserializza le stringhe nativamente senza adapter. Gli <code>OggettoDati</code> vengono risolti da <code>RegistroOggetti</code> (e dalle loro sottoclassi derivate dinamicamente) solo quando la UI ne ha bisogno, tramite <code>getOggetti()</code>.</p>
 <hr>
 <h2>Struttura del DTO <code>Salvataggio</code></h2>
