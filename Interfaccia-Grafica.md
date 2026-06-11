@@ -30,6 +30,7 @@
 * Visualizzare la lore di gioco rispetto al livello corrente
 * Continuare la partita verso il prossimo livello tramite il tasto "Continua"
 * Salvare ed uscire dal gioco tramite il tasto "Salva ed Esci"
+
 ---
 
 ### Combattimento (`battaglia.fxml`) permette di:
@@ -39,5 +40,3 @@
 * Accedere al menù degli oggetti ottenuti/utilizzabili
 * Visualizare Mana corrente
 * Visualizzare in tempo reale gli avvenimenti del gioco
-
----
