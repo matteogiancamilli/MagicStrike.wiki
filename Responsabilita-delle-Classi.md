@@ -5,7 +5,7 @@
 * **Persona**: Astratta. Dati anagrafici base (solo nome).
 * **ClasseDati**: POJO che rappresenta i dati di una classe giocabile caricati da `classi.json`. Espone `abilitaIniziali()` per costruire l'array di `Abilita` pronte all'uso. Sostituisce la gerarchia `Classe` / `TipoClasse` / `Guerriero` / `Arciere` / `Mago`, ora rimossa.
 
-## `model/personaggio`
+## `model/oggetti`
 
 * **Personaggio**: L'entità giocante (estende `Persona`). Centralizza HP, mana, livello, inventario e bonus. Contiene la logica attiva di scontro (`subisciDanno`, `usaMana`, `eseguiFineTurno`). Ora riferisce `ClasseDati` invece dell'ex enum `TipoClasse`.
 * **Abilita**: Definisce danno/cura e costo. Gestisce autonomamente lo stato della propria ricarica (`tickCooldown`, `abilitaPronta`).
