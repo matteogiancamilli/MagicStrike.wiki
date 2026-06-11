@@ -8,6 +8,7 @@ Nello specifico ho usato l'AI (Gemini di Google e Claude di Anthropic) per:
 * **Supporto al Refactoring:** Individuare eventuali problemi di Clean Code e punti dove non si rispettavano i principi SOLID. In particolare:
   * Supporto nella diagnosi della violazione OCP causata dagli enum `Mostro`, `Livello`, `TipoClasse` e `Oggetto` con dati hardcodati.
   * Supporto nella progettazione del refactoring verso classi POJO, file JSON e registri singleton, inclusa la definizione di `FabbricaEffetti` come unico punto di dispatch per gli effetti degli oggetti.
+  * Supporto alla creazione e diagnosi dei problemi riguardanti lo sviluppo `OggettoAdapter` e le classi dipendenti.
 * **Implementazione JavaFX:** Aiuto iniziale sull'implementazione degli eventi JavaFX.
 * **Generazione dei testi (Lore):** Generazione di testi descrittivi che compaiono nei vari livelli.
 * **Creazione degli Sprite di Gioco:** Generazione di immagini AI dedite a rappresentare Giocatore e Mostri all'interno del gioco.
