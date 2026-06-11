@@ -82,7 +82,7 @@ Nessuna modifica al codice Java. `RegistroMostri` lo caricherà in automatico.
 `RegistroLivelli.dimensione()` si aggiorna automaticamente, e `NavigatoreSchermate` rileva la nuova condizione di vittoria senza modifiche.
 
 ---
-Inserire un nuovo oggetto
+## Inserire un nuovo oggetto
 
 L'aggiunta di un nuovo oggetto sfrutta la Reflection. Il processo richiede due passaggi:
 
