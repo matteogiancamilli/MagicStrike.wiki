@@ -5,7 +5,7 @@
 * **Persona**: Astratta. Dati anagrafici base (solo nome).
 * **ClasseDati**: POJO che rappresenta i dati di una classe giocabile caricati da `classi.json`. Espone `abilitaIniziali()` per costruire l'array di `Abilita` pronte all'uso. Sostituisce la gerarchia `Classe` / `TipoClasse` / `Guerriero` / `Arciere` / `Mago`, ora rimossa.
 
-## `model/oggetti`
+## `model/personaggio`
 
 * **Personaggio**: L'entità giocante (estende `Persona`). Centralizza HP, mana, livello, inventario e bonus. Contiene la logica attiva di scontro (`subisciDanno`, `usaMana`, `eseguiFineTurno`). Ora riferisce `ClasseDati` invece dell'ex enum `TipoClasse`.
 * **Abilita**: Definisce danno/cura e costo. Gestisce autonomamente lo stato della propria ricarica (`tickCooldown`, `abilitaPronta`).
@@ -13,7 +13,7 @@
 * **Inventario**: Lista dinamica che persiste le chiavi stringa degli oggetti (es. `"POZIONESALVAVITA"`) invece dei riferimenti all'enum. Risolve le istanze polimorfiche di `OggettoDati` da `RegistroOggetti` solo quando servono alla UI.
 
 
-## `model/personaggio`
+## `model/oggetti`
 * **OggettoDati**: Classe base astratta. Sostituisce la vecchia versione POJO e l'enum `Oggetto`. Definisce il contratto polimorfico `applicaEffetto(Personaggio p, Nemico n)` che ogni sottoclasse specifica (es. `PozioneSalvaVita`, `SpadaDellaRoccia`) deve implementare per iniettare la propria logica unica.
 * **OggettoAdapter**: Implementa `JsonDeserializer` di Gson. È responsabile dell'istanziazione dinamica degli oggetti a runtime: legge il percorso della classe dalla proprietà `"classeJava"` del JSON e la istanzia sfruttando la Reflection di Java (`Class.forName()`).
 * **Drop**: Utility statica per la generazione del loot. Legge la lista degli oggetti da `RegistroOggetti` invece di iterare valori di enum.
