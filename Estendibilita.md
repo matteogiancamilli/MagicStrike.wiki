@@ -82,27 +82,26 @@ Nessuna modifica al codice Java. `RegistroMostri` lo caricherà in automatico.
 `RegistroLivelli.dimensione()` si aggiorna automaticamente, e `NavigatoreSchermate` rileva la nuova condizione di vittoria senza modifiche.
 
 ---
+Inserire un nuovo oggetto
 
-## Inserire un nuovo oggetto
+L'aggiunta di un nuovo oggetto sfrutta la Reflection. Il processo richiede due passaggi:
 
-1. Aprire `src/main/resources/data/oggetti.json`
-2. Aggiungere un nuovo oggetto JSON:
+1. Creare una nuova classe Java nel package it.unicam.cs.mpgc.rpg129380.model.personaggio che estenda la classe astratta OggettoDati e implementi il metodo applicaEffetto(Personaggio p, Nemico n).
+2. Aprire src/main/resources/data/oggetti.json e aggiungere un nuovo oggetto JSON specificando il percorso esatto della classe nel campo "classeJava":
 
 ```json
 {
+  "classeJava": "it.unicam.cs.mpgc.rpg129380.model.personaggio.ElmoDiFerro",
   "chiave": "ELMODIFERRO",
   "nomeVisuale": "Elmo di Ferro",
   "descrizione": "Aumenta del 20% la difesa",
   "tipoOggetto": "DIFESA",
-  "tipoEffetto": "BONUS_DIFESA",
   "parametro": 20,
   "raro": false
 }
 ```
 
-Se il `tipoEffetto` è già presente in `FabbricaEffetti` (es. `BONUS_DIFESA`), non serve toccare nessun file Java. Se l'effetto è genuinamente nuovo, aggiungere un solo `case` in `FabbricaEffetti.crea()`.
-
-Il sistema di drop pesato in `Drop` include automaticamente il nuovo oggetto con peso `PESO_NORMALE`. Per renderlo raro, impostare `"raro": true`.
+Nessuna altra classe esistente deve essere modificata. Il sistema di drop pesato in Drop include automaticamente il nuovo oggetto con peso PESO_NORMALE. Per renderlo raro, impostare "raro": true.
 
 ---
 
