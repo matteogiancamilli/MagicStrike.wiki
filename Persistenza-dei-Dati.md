@@ -1,5 +1,5 @@
 <html><body>
-<!--StartFragment--><html><head></head><body><h2>Panoramica</h2>
+<html><head></head><body><h2>Panoramica</h2>
 <p>La persistenza è gestita interamente dalla classe <code>CreatoreSalvataggi</code> tramite file JSON, usando la libreria <strong>Gson</strong>. Dopo il refactoring OCP, il <code>TypeAdapter</code> personalizzato per <code>TipoClasse</code> è stato rimosso: la classe viene ora serializzata come semplice chiave stringa e risolta a runtime tramite <code>RegistroClassi</code>.</p>
 <hr>
 <h2>File di dati statici (risorse di gioco)</h2>
@@ -10,7 +10,7 @@ File | Contenuto | Caricato da
 mostri.json | Statistiche e lore di ogni nemico | RegistroMostri
 livelli.json | Progressione e testo narrativo di ogni livello | RegistroLivelli
 classi.json | Statistiche e abilità di ogni classe giocabile | RegistroClassi
-oggetti.json | Dati e tipo di effetto di ogni oggetto | RegistroOggetti
+oggetti.json | Dati polimorfici ed effetti degli oggetti (deserializzati via Reflection) | RegistroOggetti
 
 
 <hr>
@@ -46,12 +46,11 @@ oggetti.json | Dati e tipo di effetto di ogni oggetto | RegistroOggetti
 <h3>Prima del refactoring</h3>
 <p><code>Inventario</code> conteneva una <code>List&lt;Oggetto&gt;</code> dove <code>Oggetto</code> era un enum. Gson serializzava direttamente il nome della costante.</p>
 <h3>Dopo il refactoring</h3>
-<p><code>Inventario</code> contiene una <code>List&lt;String&gt;</code> di chiavi (es. <code>["POZIONESALVAVITA", "SCUDODELPALADINO"]</code>). Gson serializza e deserializza le stringhe nativamente senza adapter. Gli <code>OggettoDati</code> vengono risolti da <code>RegistroOggetti</code> solo quando la UI ne ha bisogno, tramite <code>getOggetti()</code>.</p>
+<p><code>Inventario</code> contiene una <code>List&lt;String&gt;</code> di chiavi (es. <code>["POZIONESALVAVITA", "SCUDODELPALADINO"]</code>). Gson serializza e deserializza le stringhe nativamente senza adapter. Gli <code>OggettoDati</code> vengono risolti da <code>RegistroOggetti</code> (e dalle loro sottoclassi derivate dinamicamente) solo quando la UI ne ha bisogno, tramite <code>getOggetti()</code>.</p>
 <hr>
 <h2>Struttura del DTO <code>Salvataggio</code></h2>
 <p>La classe <code>Salvataggio</code> è un DTO (Data Transfer Object) puro: nessuna logica, solo campi e getter. Serve esclusivamente come intermediario tra <code>Personaggio</code> (entità di dominio) e il file JSON, evitando di esporre la struttura interna di <code>Personaggio</code> al meccanismo di serializzazione.</p>
 <hr>
 <h2>Separazione delle responsabilità nell'I/O</h2>
-<p>La lettura e scrittura su disco è delegata a <code>FileManager</code>, che usa <code>Files.writeString()</code> e <code>Files.readString()</code> di Java NIO. <code>CreatoreSalvataggi</code> si occupa solo della serializzazione/deserializzazione; non sa e non deve sapere come i byte arrivano su disco.</p></body></html><!--EndFragment-->
-</body>
+<p>La lettura e scrittura su disco è delegata a <code>FileManager</code>, che usa <code>Files.writeString()</code> e <code>Files.readString()</code> di Java NIO. <code>CreatoreSalvataggi</code> si occupa solo della serializzazione/deserializzazione; non sa e non deve sapere come i byte arrivano su disco.</p></body></html></body>
 </html>
