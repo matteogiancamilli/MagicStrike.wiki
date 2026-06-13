@@ -1,3 +1,5 @@
+# Interfacce e Astrazioni
+
 ## Generalità
 
 Le interfacce e le astrazioni all'interno del progetto sono state usate per definire in modo consono i componenti, favorire polimorfismo ed estensione del progetto, garantendo la flessibilità per aggiornamenti futuri.
@@ -22,7 +24,7 @@ Classe radice della gerarchia del personaggio. Contiene solo il nome, separando 
 
 **Perché astratta e non interfaccia:** `Persona` ha stato condiviso (il campo `nome`) e logica comune (getter/setter), quindi la classe astratta è la scelta corretta. L'interfaccia sarebbe appropriata solo se non ci fosse stato.
 
-## Classe Astratta `OggettoDati` e Polimorfismo
+## Classe astratta `OggettoDati` e Polimorfismo
 
 A differenza di classi puramente dati come `ClasseDati` o `MostroDati` (che delegano l'azione di combattimento centralizzata al `GestoreCombattimento`), gli oggetti di gioco incapsulano comportamenti profondamente diversi l'uno dall'altro (cure, potenziamenti, auto-danni). Per questo motivo, `OggettoDati` funge da classe base astratta che impone il contratto polimorfico `applicaEffetto()`. Le sottoclassi concrete (es. `PozioneSalvaVita`, `SpadaDellaRoccia`) contengono la logica di business univoca. Gson, tramite un Adapter personalizzato e l'uso della Reflection di Java (`Class.forName()`), si occupa di istanziare a runtime la classe corretta leggendone il path configurato nel JSON.
 
