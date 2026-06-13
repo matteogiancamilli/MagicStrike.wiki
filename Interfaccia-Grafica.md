@@ -1,7 +1,9 @@
+# Interfaccia Grafica
+
 ## Generalità
 
-* L'interfaccia grafica è realizzata con **JavaFX 25.0.3** usando file **FXML**, creati tramite Scene Builder, per la definizione dei layout, separati dalla logica applicativa contenuta nei controller. 
-* La navigazione tra le scene è gestita da `NavigatoreSchermate`. 
+* L'interfaccia grafica è realizzata con **JavaFX 25.0.3** usando file **FXML**, creati tramite Scene Builder, per la definizione dei layout, separati dalla logica applicativa contenuta nei controller.
+* La navigazione tra le scene è gestita da `NavigatoreSchermate`.
 * Ogni schermata ha un proprio file CSS con una palette coerente (`#1a1a2e` sfondo, `#0f3460` blu, `#e94560` rosso).
 
 ---
@@ -20,7 +22,7 @@
 ### Creazione Personaggio (`nuovapartita.fxml`) permette di:
 * Inserimento del Nome
 * Selezione della classe con aggiornamento dinamico della descrizione
-* TextArea dedita all'esposizione di messagi di errore (Es. Nome Vuoto)
+* TextArea dedita all'esposizione di messaggi di errore (es. Nome Vuoto)
 * Pulsante "Inizia Partita"
 
 ---
@@ -35,8 +37,8 @@
 
 ### Combattimento (`battaglia.fxml`) permette di:
 
-* Visualizzare Immagine, Barra della Vita Dinamica e Nome del Personaggio e il mostro contro cui stiamo combattendo
-* Accedere al menù di abilità disponibili, compresa la visualizzazione di Mana necessario e Cooldown corrente
+* Visualizzare immagine, barra della vita dinamica e nome del personaggio e del mostro contro cui si sta combattendo
+* Accedere al menù di abilità disponibili, compresa la visualizzazione di mana necessario e cooldown corrente
 * Accedere al menù degli oggetti ottenuti/utilizzabili
-* Visualizare Mana corrente
+* Visualizzare il mana corrente
 * Visualizzare in tempo reale gli avvenimenti del gioco
